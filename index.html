@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#e63946">
+  <meta name="description"
+    content="Tracker coqueto de episodios de Miraculous Ladybug para novios. ¡Registra tu progreso y no te pierdas ningún capítulo de Marinette y Adrien!">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title> 🌸 Miraculous Tracker 🐞🐾 | Tacha tus Episodios</title>
+
+  <!-- Iconos y Manifest PWA -->
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐞</text></svg>">
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="styles.css?v=2.0">
+</head>
+
+<body>
+
+  <div class="app-container">
+
+    <!-- Header Coquetón -->
+    <header class="app-header">
+      <div class="header-decor">🐞</div>
+      <div class="header-decor-left">🐾</div>
+
+      <div class="brand-badge">
+        <span>✨ 4 my Sunny ✨</span>
+      </div>
+
+      <h1 class="app-title">Miraculous Tracker</h1>
+      <p class="app-subtitle">Checklist de Miraculos & Catnua</p>
+
+      <!-- Frase Romántica / Divertida -->
+      <div class="quote-box" id="quote-box">
+        «Tú y yo contra el mundo, mi Lady.» — Cat Noir 🐾
+      </div>
+
+      <!-- Selector de Temas -->
+      <div class="theme-selector">
+        <button class="theme-btn active" data-theme="ladybug">🐞 Ladybug</button>
+        <button class="theme-btn" data-theme="catnoir">Cat Noir 🐾</button>
+      </div>
+    </header>
+
+    <!-- Tarjeta de Progreso General -->
+    <section class="progress-card">
+      <div class="progress-header">
+        <div class="progress-title">
+          <span>Progreso Total</span>
+        </div>
+        <div class="progress-count" id="progress-count">0 / 0</div>
+      </div>
+
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progress-bar-fill"></div>
+      </div>
+      <div class="progress-percentage" id="progress-percent">0% completado</div>
+    </section>
+
+    <!-- Barra de Búsqueda y Filtros -->
+    <section class="controls-section">
+
+      <!-- Buscador por Titulo/Villano -->
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-input" class="search-input"
+          placeholder="Buscar por título, villano o episodio...">
+      </div>
+
+      <!-- Filtro por Estado (Todos, Pendientes, Vistos) -->
+      <div class="filter-tabs" id="status-tabs" style="justify-content: center;">
+        <button class="tab-btn active" data-status="all">✨ Todos</button>
+        <button class="tab-btn" data-status="pending">⏳ Pendientes</button>
+        <button class="tab-btn" data-status="watched">💖 Vistos</button>
+      </div>
+
+      <!-- Pestañas por Temporada -->
+      <div class="filter-tabs" id="season-tabs">
+        <!-- Renderizado dinámicamente con JS -->
+      </div>
+    </section>
+
+    <!-- Acciones Rápidas -->
+    <div class="action-bar">
+      <button class="action-btn" id="mark-season-btn">
+        <span>✓</span> Tachar vista
+      </button>
+      <button class="action-btn" id="unmark-season-btn" style="color: var(--text-muted);">
+        <span>🧹</span> Limpiar vista
+      </button>
+      <button class="action-btn" id="open-sync-btn" style="color: var(--accent);">
+        <span>📲</span> Compartir
+      </button>
+    </div>
+
+    <!-- Lista de Episodios -->
+    <main class="episodes-list" id="episodes-list">
+      <!-- Renderizado dinámico con JS -->
+    </main>
+
+  </div>
+
+  <!-- Modal para Exportar/Importar Progreso -->
+  <div class="modal-overlay" id="sync-modal">
+    <div class="modal-card">
+      <h3 class="modal-title">💖 Sincronizar Progreso</h3>
+      <p class="modal-desc">
+        Copia este código y envíaselo a tu pareja para que sepa exactamente qué episodios ya han visto, o pega su código
+        aquí para actualizar tu lista.
+      </p>
+
+      <textarea class="modal-textarea" id="sync-textarea" placeholder="Pega el código de progreso aquí..."></textarea>
+
+      <div class="modal-actions">
+        <button class="btn-secondary" id="close-sync-btn">Cerrar</button>
+        <button class="btn-secondary" id="copy-sync-btn">📋 Copiar Mi Código</button>
+        <button class="btn-primary" id="import-sync-btn">📥 Cargar Código</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-msg" id="toast">¡Guardado con éxito!</div>
+
+  <!-- Scripts -->
+  <script src="episodes.js?v=2.0"></script>
+  <script src="app.js?v=2.0"></script>
+
+  <!-- Service Worker para PWA -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(err => console.log('SW Error:', err));
+    }
+  </script>
+</body>
+
+</html>
